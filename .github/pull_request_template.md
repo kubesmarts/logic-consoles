@@ -1,15 +1,13 @@
-# Why
+## Why is this change needed?
 
-What problem does it solve?
+<!-- Describe the problem and who or what it affects. -->
 
-# What Changed
+## What changed?
 
-- Describe the smallest useful change
-- Call out anything intentionally left changed
+<!-- Summarize the outcome. Mention a design choice, scope boundary, or migration step if it matters to the reviewer. -->
 
-# Validation and Proof
+## How did you verify it?
 
-- [] Focused tests pass
-- [] Existing control behavior is covered
-- [] UI proof is attached when relevant
-- [] A fresh reviewer or agent reviewed the diff
+<!-- Give the relevant checks and results. Link UI proof when useful and call out any important gap in coverage. -->
+
+<!-- Finish with Fix: #123 when this PR completes the issue. For partial umbrella work use Refs: kubesmarts/issue-repository#123. Qualify cross-repository references. -->

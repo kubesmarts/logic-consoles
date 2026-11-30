@@ -2,12 +2,11 @@ name: Authoring Console CI
 
 on:
   pull_request:
-    paths: &console_paths
-      - 'authoring-console/**'
-      - '.github/workflows/authoring-console-ci.yml'
   push:
     branches: [main]
-    paths: *console_paths
+    paths:
+      - 'authoring-console/**'
+      - '.github/workflows/authoring-console-ci.yml'
   workflow_call:
 
 # Pull requests supersede their own earlier runs. Every other trigger, including
@@ -20,7 +19,35 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      console: ${{ steps.paths.outputs.console }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 2
+      - id: paths
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          console=true
+          if [[ "$EVENT" == pull_request ]]; then
+            # Compare GitHub's test merge with its base parent, including moves out of the subtree.
+            if git diff --quiet --no-renames HEAD^1 HEAD -- authoring-console/ .github/workflows/authoring-console-ci.yml; then
+              console=false
+            else
+              status=$?
+              [[ "$status" == 1 ]] || exit "$status"
+            fi
+          fi
+          echo "console=$console" >> "$GITHUB_OUTPUT"
+
   verify:
+    needs: changes
+    if: needs.changes.outputs.console == 'true'
     name: Lint, typecheck, unit tests and build
     runs-on: ubuntu-latest
     defaults:
@@ -40,6 +67,8 @@ jobs:
       - run: npm run build
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.console == 'true'
     name: Browser end-to-end tests
     runs-on: ubuntu-latest
     defaults:
@@ -79,11 +108,19 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [verify, e2e]
+    needs: [changes, verify, e2e]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every job to succeed
+      - name: Verify required job results
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CONSOLE: ${{ needs.changes.outputs.console }}
+          VERIFY: ${{ needs.verify.result }}
+          E2E: ${{ needs.e2e.result }}
         run: |
-          echo "verify: ${{ needs.verify.result }}"
-          echo "e2e: ${{ needs.e2e.result }}"
-          [ "${{ needs.verify.result }}" = "success" ] && [ "${{ needs.e2e.result }}" = "success" ]
+          [[ "$CHANGES" == success ]]
+          case "$CONSOLE" in
+            true)  [[ "$VERIFY" == success && "$E2E" == success ]] ;;
+            false) [[ "$VERIFY" == skipped && "$E2E" == skipped ]] ;;
+            *) exit 1 ;;
+          esac
