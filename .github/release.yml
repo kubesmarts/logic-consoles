@@ -1,24 +1,16 @@
 changelog:
   exclude:
-    labels:
-      - skip-changelog
-    authors:
-      - dependabot
+    labels: [skip-changelog]
   categories:
-    - title: Features
-      labels:
-        - enhancement
-        - feature
-    - title: Fixes
-      labels:
-        - bug
-        - fix
-    - title: Documentation
-      labels:
-        - documentation
-    - title: Dependencies
-      labels:
-        - dependencies
-    - title: Other changes
-      labels:
-        - '*'
+    - title: Security
+      labels: [security]
+    - title: Removed
+      labels: [removed]
+    - title: Deprecated
+      labels: [deprecated]
+    - title: Fixed
+      labels: [bug, fix]
+    - title: Added
+      labels: [enhancement, feature]
+    - title: Changed
+      labels: ['*']

@@ -19,15 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: docs/antora/package-lock.json
-      - run: npm ci
-        working-directory: docs/antora
-      - run: npm run build
-        working-directory: docs/antora
+      - uses: kubesmarts/logic-agents/.github/actions/build-antora@71e652e0ceb2d8165f52fe6e5ca1d684ac288416
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
