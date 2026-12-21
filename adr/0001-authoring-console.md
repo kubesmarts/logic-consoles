@@ -1,6 +1,6 @@
 # ADR 0001 · Authoring Console architecture
 
-**First-release delivery, networking, storage, onboarding, identity and publishing decisions accepted · 2026-11-20.** Other implementation choices remain proposals. This record extends the repository's [Authoring Console one-pager](../../adr/2026-10-29-authoring-console-one-pager.md) and shares operational views with the proposed [OpenShift console](../../adr/2026-10-29-operational-console-one-pager.md). Product choices awaiting an answer are recorded in the [implementation plan](../PLAN.md).
+**First-release delivery, networking, storage, onboarding, identity and publishing decisions accepted · 2026-11-20.** Other implementation choices remain proposals. This record extends the repository's [Authoring Console one-pager](2026-10-29-authoring-console-one-pager.md) and [ADR 0002](0002-one-console-multiple-hosts.md) defines how the same console runs in each host, including the OpenShift Console plugin. ADR 0002 supersedes the [Operational Console one-pager](2026-10-29-operational-console-one-pager.md). Product choices awaiting an answer are recorded in the [implementation plan](../authoring-console/PLAN.md).
 
 ## Two APIs behind one user journey
 
@@ -34,7 +34,7 @@ Headlamp desktop demonstrates kubeconfig reuse. Minikube demonstrates the single
 
 ### Direct browser mode for prepared clusters
 
-Keep URL + short-lived token as an optional connection mode for prepared clusters. A typical deployment serves the assets on a customer intranet. A user on the customer network or VPN reaches the internal OpenShift API and gateway Route from their browser. The web host only delivers assets. In that mode the static UI calls the configured API directly, holds the token in session memory and sends it only to the selected Kubernetes origin. Both endpoints need browser-trusted certificates and cross-origin support where applicable. Keep this setup guidance with the manual connection option. [Manual browser setup](../docs/direct-browser-kind.md)
+Keep URL + short-lived token as an optional connection mode for prepared clusters. A typical deployment serves the assets on a customer intranet. A user on the customer network or VPN reaches the internal OpenShift API and gateway Route from their browser. The web host only delivers assets. In that mode the static UI calls the configured API directly, holds the token in session memory and sends it only to the selected Kubernetes origin. Both endpoints need browser-trusted certificates and cross-origin support where applicable. Keep this setup guidance with the manual connection option. [Manual browser setup](../authoring-console/docs/direct-browser-kind.md)
 
 ### Gateway discovery and access
 
@@ -80,7 +80,7 @@ Use TypeScript in strict mode and React. Use PatternFly for the shell, wizards, 
 
 Propose Vite for the app, TanStack Query for request caching and invalidation, Monaco with monaco-yaml for schema-aware text editing, and the `yaml` document API for path-level edits. Evaluate a JSON Schema renderer with PatternFly controls and Ajv configured for the supported dialect. Select exact versions after a single integration spike covers React peer dependencies, editor CSS, YAML workers and keyboard use. Vitest, Testing Library, mocked HTTP via MSW and Playwright cover progressively wider boundaries.
 
-Keep host-independent gateway types, query functions, topology and history views behind a shared entry point. Inject transport and navigation. The authoring host supplies Kubernetes writes, workflow starts and instance lifecycle actions. The Operational Console consumes read-only views. A future OpenShift plugin can consume the read views without depending on setup wizards, local connectivity or mutation code.
+Keep the console core host-independent. Inject session identity, Kubernetes and gateway transport, navigation, shell, theme and storage through a host adapter. Every host gets the full console, including setup, publishing, workflow starts and instance lifecycle actions. Permissions and advertised capabilities decide which actions are available, not the host. [ADR 0002](0002-one-console-multiple-hosts.md#host-contract) defines the host contract and the OpenShift Console plugin host. *Amended 2026-12-21: this replaces the earlier split between an authoring host and a read-only Operational Console.*
 
 ## Resource editing
 

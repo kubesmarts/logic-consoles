@@ -4,7 +4,9 @@
 **Date:** 2026-10-29
 **Audience:** Product, platform, and frontend engineering
 
-> **Delivery and cluster connection superseded.** ADR 0001 defines the local launcher and hosted modes of the same React application. The implementation plan and roadmap define first-release scope. [ADR 0001](../authoring-console/adr/0001-authoring-console.md#connection-and-identity) · [Implementation plan](../authoring-console/PLAN.md) · [Roadmap](../authoring-console/ROADMAP.md)
+> **Delivery and cluster connection superseded.** ADR 0001 defines the local launcher and hosted modes of the same React application. The implementation plan and roadmap define first-release scope. [ADR 0001](0001-authoring-console.md#connection-and-identity) · [Implementation plan](../authoring-console/PLAN.md) · [Roadmap](../authoring-console/ROADMAP.md)
+>
+> **One console, multiple hosts.** ADR 0002 replaces the separate Operational Console. References below to reusing its views now mean the same Authoring Console running in the OpenShift Console as a plugin. [ADR 0002](0002-one-console-multiple-hosts.md)
 
 ## Intent
 

@@ -1,8 +1,10 @@
 # Operational Console — One-Pager
 
-**Status:** Proposal
+**Status:** Superseded
 **Date:** 2026-10-29
 **Audience:** Product, platform, gateway, and frontend engineering
+
+> **Superseded by [ADR 0002](0002-one-console-multiple-hosts.md).** There is no separate read-only Operational Console. The single Authoring Console runs in the OpenShift Console as a dynamic plugin and as a standalone web app. This record is kept for history. Its topology API, OpenShift conventions and plugin delivery requirements carry over to ADR 0002.
 
 ## Intent
 
