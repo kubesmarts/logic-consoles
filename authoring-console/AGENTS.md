@@ -2,7 +2,7 @@ Read and follow [shared Logic instructions](../AGENTS.md) before working here. A
 
 # Working in authoring-console
 
-Read the [implementation plan](PLAN.md) and [architecture record](adr/0001-authoring-console.md) before changing a feature. This directory is at the planning stage. The packets and paths in the plan define intended ownership. Product choices marked open are proposals until the maintainer records a decision.
+Read the [implementation plan](PLAN.md) and [architecture record](../adr/0001-authoring-console.md) before changing a feature. This directory is at the planning stage. The packets and paths in the plan define intended ownership. Product choices marked open are proposals until the maintainer records a decision.
 
 ## Taking a packet
 

@@ -1,6 +1,6 @@
 # Authoring Console release roadmap
 
-Milestones track user-visible outcomes. Packets A–H in the [implementation plan](PLAN.md#parallel-implementation) assign code ownership. A packet can contribute to several milestones. Use the [design specification](DESIGN.md) for screen acceptance and the [architecture record](adr/0001-authoring-console.md) for API and identity decisions.
+Milestones track user-visible outcomes. Packets A–H in the [implementation plan](PLAN.md#parallel-implementation) assign code ownership. A packet can contribute to several milestones. Use the [design specification](DESIGN.md) for screen acceptance and the [architecture record](../adr/0001-authoring-console.md) for API and identity decisions.
 
 | Milestone | Gate depends on | Lead and contributors | Status |
 | --- | --- | --- | --- |
